@@ -1,0 +1,6 @@
+{
+  "name": "Sân Cỏ 3D — Bóng Đá Góc Nhìn Thứ Nhất",
+  "description": "Game bóng đá 3D góc nhìn thứ nhất 7v7 với Three.js và Web Audio API, hỗ trợ điều khiển cảm ứng di động, chế độ Cúp CLB châu Âu và Giải vô địch Quốc gia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

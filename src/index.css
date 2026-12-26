@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #070d16;
+    color: #f1f5f9;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+}
+
+.font-display {
+  font-family: "Arial Narrow", "Roboto Condensed", "Impact", ui-sans-serif, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.touch-none-strict {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Custom thin scrollbars inside lobby panels */
+.lobby-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.lobby-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.35);
+}
+.lobby-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.safe-area-hud {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Rotate prompt only appears on narrow portrait viewports */
+.portrait-rotate-only {
+  display: none;
+}
+@media (orientation: portrait) and (max-width: 640px) {
+  .portrait-rotate-only {
+    display: flex;
+  }
+}
+
+/* Tighten vertical rhythm on short landscape mobile screens (e.g. 844x390) */
+@media (orientation: landscape) and (max-height: 520px) {
+  .lobby-shell {
+    padding: 6px 14px !important;
+    overflow: hidden !important;
+  }
+  .lobby-header-sub {
+    display: none !important;
+  }
+  .lobby-grid {
+    margin-top: 6px !important;
+    margin-bottom: 0 !important;
+    gap: 10px !important;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  .lobby-roster-panel {
+    max-height: calc(100vh - 60px) !important;
+    padding: 8px 10px !important;
+  }
+  .lobby-detail-panel {
+    max-height: calc(100vh - 60px) !important;
+    padding: 8px 12px !important;
+    gap: 6px !important;
+  }
+  .lobby-stats-compact {
+    margin-top: 4px !important;
+    padding-bottom: 6px !important;
+  }
+  .lobby-pos-block {
+    margin-top: 6px !important;
+  }
+  .lobby-pos-btn {
+    padding: 4px 6px !important;
+  }
+  .lobby-footer-cta {
+    padding-top: 6px !important;
+    gap: 6px !important;
+  }
+  .lobby-start-btn {
+    height: 38px !important;
+  }
+  .lobby-fixture-row {
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+  }
+  .lobby-hint-bar {
+    display: none !important;
+  }
+}
